@@ -5352,6 +5352,7 @@ html[data-theme="light"] .worked-region.active {
   background: var(--bg);
   background-image: none;
   align-items: stretch;
+  overflow-x: clip; /* tape load animation slides in from off-screen; keep it from making a page scrollbar */
 }
 
 .hero.hero--centered::before {
@@ -5411,38 +5412,38 @@ html[data-theme="light"] .hero.hero--centered::after {
   margin: 10px auto 2px;
 }
 
-/* Yellow crime-scene tapes across the hero background, behind the stage */
+/* Realistic yellow crime-scene tapes across the hero background, behind the stage.
+   Full viewport width, edge to edge, no side padding or margin. */
 .hero--centered .hero-tape {
   position: absolute;
   z-index: 0;
-  left: -6%;
-  right: -6%;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
   height: 44px;
-  background: #FFD400;
-  border-top: 3px solid #111;
-  border-bottom: 3px solid #111;
+  background: linear-gradient(180deg, #c99a00 0%, #ffd400 14%, #ffe45e 32%, #ffd400 55%, #e6b800 78%, #b88900 100%);
+  border-top: 2px solid rgba(0,0,0,.55);
+  border-bottom: 2px solid rgba(0,0,0,.55);
+  box-shadow: 0 6px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5);
   overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  transform: rotate(var(--r));
 }
 
-.hero--centered .hero-tape--a {
-  top: 30%;
-  transform: rotate(-5deg);
-}
-
-.hero--centered .hero-tape--b {
-  top: 52%;
-  transform: rotate(6deg);
-}
-
-.hero--centered .hero-tape--c {
-  top: 72%;
-  transform: rotate(-8deg);
+.hero--centered .hero-tape::after { /* glossy sheen running along the tape */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.38) 46%, rgba(255,255,255,.12) 54%, transparent 68%);
+  pointer-events: none;
 }
 
 .hero--centered .hero-tape span {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
   white-space: nowrap;
   color: #111;
   font-family: "Barlow Condensed", sans-serif;
@@ -5450,6 +5451,45 @@ html[data-theme="light"] .hero.hero--centered::after {
   font-size: 1.35rem;
   letter-spacing: .22em;
   line-height: 1;
+}
+
+.hero--centered .hero-tape--a {
+  --r: -5deg;
+  --from-x: -105%;
+  top: 30%;
+}
+
+.hero--centered .hero-tape--b {
+  --r: 6deg;
+  --from-x: 105%;
+  top: 52%;
+}
+
+.hero--centered .hero-tape--c {
+  --r: -8deg;
+  --from-x: -105%;
+  top: 72%;
+}
+
+/* On first load the tapes wrap across the hero and connect, one after another.
+   They slide in at full width, never shrinking, so they never look short. */
+@keyframes tape-wrap-in {
+  from { opacity: 0; transform: translateX(var(--from-x)) rotate(var(--r)); }
+  to { opacity: 1; transform: translateX(0) rotate(var(--r)); }
+}
+
+/* The PRODUCTION text flows continuously along the tape, endlessly.
+   The span holds two identical halves, so shifting it by one half loops seamlessly. */
+@keyframes tape-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero--centered .hero-tape--a { animation: tape-wrap-in .8s .55s cubic-bezier(.22,.9,.28,1) both; }
+  .hero--centered .hero-tape--b { animation: tape-wrap-in .8s .75s cubic-bezier(.22,.9,.28,1) both; }
+  .hero--centered .hero-tape--c { animation: tape-wrap-in .8s .95s cubic-bezier(.22,.9,.28,1) both; }
+  .hero--centered .hero-tape span { animation: tape-flow 16s linear infinite; }
 }
 
 .hero--centered .hero-trophy {
@@ -5469,10 +5509,6 @@ html[data-theme="light"] .hero.hero--centered::after {
   width: auto;
   margin: 0 auto;
   transform: scaleX(-1); /* face inward, toward the trophy */
-}
-
-.hero--centered .hero-char--aim {
-  display: none; /* mobile-only: the aiming pose shows on phones */
 }
 
 .hero--centered .hero-jersey {
@@ -5518,8 +5554,6 @@ html[data-theme="light"] .hero.hero--centered::after {
   }
 
   .hero--centered .hero-tape {
-    left: 0;
-    right: 0;
     height: 30px;
     border-top-width: 2px;
     border-bottom-width: 2px;
@@ -5538,21 +5572,17 @@ html[data-theme="light"] .hero.hero--centered::after {
     filter: drop-shadow(0 20px 28px rgba(0,0,0,.55));
   }
 
-  .hero--centered .hero-char--stand {
-    display: none;
-  }
-
-  .hero--centered .hero-char--aim {
+  .hero--centered .hero-char {
     position: absolute;
     left: 50%;
     bottom: 0;
     z-index: 1;
     display: block;
-    height: 170px;
-    margin: 0 0 0 -164px;
+    height: 210px;
+    margin: 0 0 0 -148px;
     transform: rotateY(15deg) rotate(-6deg);
     transform-origin: bottom center;
-    filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); /* rim light is baked into the image */
+    filter: drop-shadow(0 16px 20px rgba(0,0,0,.5));
   }
 
   .hero--centered .hero-jersey {
