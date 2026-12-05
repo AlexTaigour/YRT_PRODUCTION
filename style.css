@@ -1303,6 +1303,189 @@ footer p {
   }
 }
 
+/* Interactive hero product lighting */
+.hero--centered .hero-object {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: perspective(900px) rotateY(var(--tilt-x, 0deg)) rotateX(var(--tilt-y, 0deg)) translateY(var(--lift, 0px));
+  transform-origin: center bottom;
+  transition: transform .35s cubic-bezier(.2,.7,.25,1);
+  will-change: transform;
+}
+
+.hero--centered .hero-object img {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  display: block;
+  max-width: none;
+  margin: 0;
+  transform: none;
+  transition: filter .35s ease;
+}
+
+.hero--centered .hero-jersey-wrap::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at var(--shine-x, 45%) var(--shine-y, 30%), rgba(255,255,255,.4), transparent 42%),
+    repeating-linear-gradient(104deg, transparent 0 3px, rgba(255,255,255,.055) 3.5px 4px, transparent 4.5px 8px);
+  content: "";
+  opacity: .7;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  mask: url("img/yrt-jersey-cut.webp") center / contain no-repeat;
+  -webkit-mask: url("img/yrt-jersey-cut.webp") center / contain no-repeat;
+}
+
+.hero--centered .hero-jersey-wrap:hover img {
+  filter: drop-shadow(0 16px 22px rgba(0,0,0,.52)) brightness(1.08) contrast(1.04);
+}
+
+.hero--centered .hero-trophy-wrap {
+  z-index: 2;
+}
+
+.hero--centered .hero-trophy-wrap::before,
+.hero--centered .hero-trophy-wrap::after {
+  position: absolute;
+  inset: -18%;
+  content: "";
+  pointer-events: none;
+}
+
+.hero--centered .hero-trophy-wrap::before {
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255,27,51,.78) 0%, rgba(255,20,45,.4) 34%, rgba(255,20,45,.12) 58%, transparent 76%);
+  filter: blur(9px);
+  animation: trophy-aura 3.4s ease-in-out infinite;
+}
+
+.hero--centered .hero-trophy-wrap::after {
+  z-index: 2;
+  background:
+    radial-gradient(circle at 18% 44%, #fff 0 1px, rgba(255,255,255,.75) 1.5px, transparent 4px),
+    radial-gradient(circle at 78% 24%, #fff 0 1px, rgba(255,232,180,.8) 1.5px, transparent 4px),
+    radial-gradient(circle at 89% 62%, #fff 0 1px, rgba(255,255,255,.8) 1.5px, transparent 4px),
+    radial-gradient(circle at 30% 78%, #fff 0 1px, rgba(255,224,170,.8) 1.5px, transparent 4px),
+    radial-gradient(circle at 68% 84%, #fff 0 1px, rgba(255,255,255,.75) 1.5px, transparent 4px);
+  animation: trophy-sparkle 2.8s ease-in-out infinite;
+}
+
+.hero--centered .hero-trophy {
+  z-index: 1;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,.52)) drop-shadow(0 0 13px rgba(255,36,55,.2));
+}
+
+.hero--centered .trophy-sparkle {
+  position: absolute;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  color: #fff3d4;
+  pointer-events: none;
+  animation: sparkle-pop 2.4s ease-in-out infinite;
+}
+
+.hero--centered .trophy-sparkle::before,
+.hero--centered .trophy-sparkle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px 2px rgba(255,239,196,.8);
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.hero--centered .trophy-sparkle::before { width: 2px; height: 11px; }
+.hero--centered .trophy-sparkle::after { width: 11px; height: 2px; }
+.hero--centered .trophy-sparkle--one { top: 24%; left: 14%; }
+.hero--centered .trophy-sparkle--two { top: 39%; right: 12%; animation-delay: .6s; }
+.hero--centered .trophy-sparkle--three { right: 21%; bottom: 23%; animation-delay: 1.2s; }
+.hero--centered .trophy-sparkle--four { bottom: 34%; left: 12%; animation-delay: 1.8s; }
+
+.hero--centered .hero-char-wrap:hover img {
+  filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(255,255,255,.2));
+}
+
+@keyframes trophy-aura {
+  0%, 76%, 100% { opacity: .68; transform: scale(.92); }
+  82% { opacity: 1; transform: scale(1.05); }
+  88% { opacity: .7; transform: scale(.98); }
+  92% { opacity: 1.2; transform: scale(1.12); }
+}
+
+@keyframes trophy-sparkle {
+  0%, 100% { opacity: .2; transform: scale(.92); }
+  45% { opacity: .9; transform: scale(1.04); }
+}
+
+@keyframes sparkle-pop {
+  0%, 100% { opacity: .18; transform: scale(.65) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+
+@media (max-width: 680px) {
+  .hero--centered .hero-object img {
+    filter: drop-shadow(0 16px 20px rgba(0,0,0,.5));
+  }
+
+  .hero--centered .hero-trophy-wrap {
+    height: 230px;
+    width: max-content;
+    margin: 0 auto;
+  }
+
+  .hero--centered .hero-trophy-wrap img {
+    filter: drop-shadow(0 20px 28px rgba(0,0,0,.55)) drop-shadow(0 0 13px rgba(255,36,55,.2));
+  }
+
+  .hero--centered .hero-char-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 1;
+    margin-left: -148px;
+    transform: rotateY(calc(15deg + var(--tilt-x, 0deg))) rotate(-6deg);
+  }
+
+  .hero--centered .hero-char-wrap img {
+    height: 210px;
+  }
+
+  .hero--centered .hero-jersey-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 1;
+    margin-left: 36px;
+    transform: rotateY(calc(-20deg + var(--tilt-x, 0deg))) rotate(14deg);
+  }
+
+  .hero--centered .hero-jersey-wrap img {
+    height: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--centered .hero-object,
+  .hero--centered .hero-object img,
+  .hero--centered .hero-trophy-wrap::before,
+  .hero--centered .hero-trophy-wrap::after,
+  .hero--centered .trophy-sparkle {
+    animation: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 380px) {
   .hero .badge {
     letter-spacing: .08em;
@@ -5427,12 +5610,6 @@ html[data-theme="light"] .hero.hero--centered::after {
   pointer-events: none;
 }
 
-.hero--centered .hero-stage > .hero-tape {
-  display: none;
-}
-
-/* Realistic yellow crime-scene tapes across the hero background, behind the stage.
-   Full viewport width, edge to edge, no side padding or margin. */
 .hero--centered .hero-tape {
   position: absolute;
   z-index: 0;
@@ -5510,11 +5687,13 @@ html[data-theme="light"] .hero.hero--centered::after {
   .hero--centered .hero-tape--c { animation: tape-wrap-in .8s .95s cubic-bezier(.22,.9,.28,1) both; }
   .hero--centered .hero-tape span { animation: tape-flow 16s linear infinite; }
   .hero--centered .hero-tape--b span { animation-direction: reverse; } /* middle tape flows the other way */
-  .hero--centered .hero-flash--1 { animation: flash-blink 3.5s .5s linear infinite; }
-  .hero--centered .hero-flash--2 { animation: flash-blink 4s 1.8s linear infinite; }
-  .hero--centered .hero-flash--3 { animation: flash-blink 4.5s .9s linear infinite; }
-  .hero--centered .hero-flash--4 { animation: flash-blink 3s 2.2s linear infinite; }
-  .hero--centered .hero-flash--5 { animation: flash-blink 5s .3s linear infinite; }
+  .hero--centered .hero-flash--1 { animation: camera-flash 13s .8s linear infinite; }
+  .hero--centered .hero-flash--2 { animation: camera-flash 16s 3.1s linear infinite; }
+  .hero--centered .hero-flash--3 { animation: camera-flash 19s 6.4s linear infinite; }
+  .hero--centered .hero-flash--4 { animation: camera-flash 15s 9.5s linear infinite; }
+  .hero--centered .hero-flash--5 { animation: camera-flash 21s 12.2s linear infinite; }
+  .hero--centered .hero-flash--square-1 { animation: camera-flash 13s .8s linear infinite; }
+  .hero--centered .hero-flash--square-2 { animation: camera-flash 16s 3.1s linear infinite; }
   .hero--centered .hero-rec i { animation: rec-blink 1.2s linear infinite; }
 }
 
@@ -5562,42 +5741,41 @@ html[data-theme="light"] .hero.hero--centered::after {
 .hero--centered .hero-rec--1 { top: 100px; right: 32px; }
 .hero--centered .hero-rec--2 { bottom: 28px; left: 32px; }
 
-/* Realistic flash bursts — just light, no shapes. Large soft bursts and small sharp pops. */
+/* Soft, short exposure blooms instead of visible flash shapes. */
 .hero--centered .hero-flash {
   position: absolute;
-  border-radius: 50%;
+  inset: 0;
   opacity: 0;
+  background-color: rgba(255, 255, 255, .1);
+  background-image: radial-gradient(ellipse 58% 70% at var(--flash-origin), rgba(255, 255, 255, .4) 0%, rgba(255, 255, 255, .14) 24%, rgba(255, 255, 255, .035) 50%, transparent 74%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
-.hero--centered .hero-flash--1,
-.hero--centered .hero-flash--2,
-.hero--centered .hero-flash--3 {
-  width: 300px;
-  height: 300px;
-  margin: -150px 0 0 -150px;
-  background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.55) 30%, rgba(255,255,255,.18) 55%, transparent 72%);
+.hero--centered .hero-flash--1 { --flash-origin: 8% 32%; }
+.hero--centered .hero-flash--2 { --flash-origin: 92% 38%; }
+.hero--centered .hero-flash--3 { --flash-origin: 14% 78%; }
+.hero--centered .hero-flash--4 { --flash-origin: 86% 74%; }
+.hero--centered .hero-flash--5 { --flash-origin: 50% 18%; }
+
+.hero--centered .hero-flash--square {
+  inset: auto;
+  width: clamp(44px, 6vw, 76px);
+  height: clamp(44px, 6vw, 76px);
+  border: 1px solid rgba(255, 255, 255, .88);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(240, 246, 255, .3));
+  box-shadow: 0 0 24px 2px rgba(255, 255, 255, .28);
 }
 
-.hero--centered .hero-flash--4,
-.hero--centered .hero-flash--5 {
-  width: 170px;
-  height: 170px;
-  margin: -85px 0 0 -85px;
-  background: radial-gradient(circle, rgba(255,255,255,.98) 0%, rgba(255,255,255,.85) 35%, rgba(255,255,255,.3) 55%, transparent 68%);
-}
+.hero--centered .hero-flash--square-1 { top: 30%; left: 12%; }
+.hero--centered .hero-flash--square-2 { right: 14%; bottom: 21%; }
 
-.hero--centered .hero-flash--1 { top: 12%; left: 8%; }
-.hero--centered .hero-flash--2 { top: 18%; left: 88%; }
-.hero--centered .hero-flash--3 { top: 62%; left: 4%; }
-.hero--centered .hero-flash--4 { top: 45%; left: 88%; }
-.hero--centered .hero-flash--5 { top: 72%; left: 70%; }
-
-/* A flash is a quick burst, then dark for most of its cycle, so they never strobe */
-@keyframes flash-blink {
-  0% { opacity: 0; }
-  3% { opacity: .95; }
-  9% { opacity: 0; }
-  100% { opacity: 0; }
+@keyframes camera-flash {
+  0%, 100% { opacity: 0; }
+  .7% { opacity: .68; }
+  1.5% { opacity: .22; }
+  2% { opacity: .42; }
+  3.5% { opacity: 0; }
 }
 
 @keyframes rec-blink {
@@ -5610,6 +5788,10 @@ html[data-theme="light"] .hero.hero--centered::after {
   .hero--centered .hero-cam--1 { left: -40px; top: 6%; }
   .hero--centered .hero-cam--2 { right: -40px; bottom: 4%; }
   .hero--centered .hero-rec--1 { top: auto; bottom: 28px; right: 32px; }
+  .hero--centered .hero-flash--square {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .hero--centered .hero-trophy {

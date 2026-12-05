@@ -55,6 +55,8 @@
         <span class="hero-rec hero-rec--2"><i></i>REC</span>
         <span class="hero-flash hero-flash--1"></span><span class="hero-flash hero-flash--2"></span><span class="hero-flash hero-flash--3"></span>
         <span class="hero-flash hero-flash--4"></span><span class="hero-flash hero-flash--5"></span>
+        <span class="hero-flash hero-flash--square hero-flash--square-1"></span>
+        <span class="hero-flash hero-flash--square hero-flash--square-2"></span>
       </div>
       <div class="wrap">
         <div class="hero-copy">
@@ -64,9 +66,19 @@
             <div class="hero-tape hero-tape--a" aria-hidden="true"><span>PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION</span></div>
             <div class="hero-tape hero-tape--b" aria-hidden="true"><span>PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION</span></div>
             <div class="hero-tape hero-tape--c" aria-hidden="true"><span>PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION • PRODUCTION</span></div>
-            <img class="hero-char" src="img/pubg-character-generated-cut.webp" alt="PUBG Mobile character in white shirt and tie with level 3 helmet, holding a Kar98k rifle">
-            <img class="hero-trophy" src="img/trophy-hero.png" alt="YRT Production championship trophy" fetchpriority="high">
-            <img class="hero-jersey" src="img/yrt-jersey-cut.webp" alt="YRT Esports official team jersey">
+            <div class="hero-object hero-char-wrap">
+              <img class="hero-char" src="img/pubg-character-generated-cut.webp" alt="PUBG Mobile character in white shirt and tie with level 3 helmet, holding a Kar98k rifle">
+            </div>
+            <div class="hero-object hero-trophy-wrap">
+              <img class="hero-trophy" src="img/trophy-hero.png" alt="YRT Production championship trophy" fetchpriority="high">
+              <span class="trophy-sparkle trophy-sparkle--one" aria-hidden="true"></span>
+              <span class="trophy-sparkle trophy-sparkle--two" aria-hidden="true"></span>
+              <span class="trophy-sparkle trophy-sparkle--three" aria-hidden="true"></span>
+              <span class="trophy-sparkle trophy-sparkle--four" aria-hidden="true"></span>
+            </div>
+            <div class="hero-object hero-jersey-wrap">
+              <img class="hero-jersey" src="img/yrt-jersey-cut.webp" alt="YRT Esports official team jersey">
+            </div>
           </div>
           <p class="hero-tags" aria-hidden="true">Tournaments · Jerseys</p>
           <p class="lead">We create the visuals, jerseys and live experiences that bring esports teams and events to life.</p>
@@ -613,6 +625,39 @@
     var workBrands = document.querySelector('.work-brands');
     var titlesGrid = document.querySelector('.titles-grid');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var heroStage = document.querySelector('.hero--centered .hero-stage');
+    if (heroStage && !reduceMotion.matches) {
+      var heroObjects = heroStage.querySelectorAll('.hero-object');
+      var jersey = heroStage.querySelector('.hero-jersey-wrap');
+      heroStage.addEventListener('pointermove', function (event) {
+        var bounds = heroStage.getBoundingClientRect();
+        var x = (event.clientX - bounds.left) / bounds.width;
+        var y = (event.clientY - bounds.top) / bounds.height;
+        var horizontal = (x - .5) * 2;
+        var vertical = (y - .5) * 2;
+        heroObjects.forEach(function (object) {
+          var direction = object.classList.contains('hero-char-wrap') ? -1 : 1;
+          object.style.setProperty('--tilt-x', (horizontal * 4 * direction).toFixed(2) + 'deg');
+          object.style.setProperty('--tilt-y', (vertical * -2).toFixed(2) + 'deg');
+          object.style.setProperty('--lift', (Math.abs(horizontal) * -3).toFixed(2) + 'px');
+        });
+        if (jersey) {
+          jersey.style.setProperty('--shine-x', (x * 100).toFixed(1) + '%');
+          jersey.style.setProperty('--shine-y', (y * 100).toFixed(1) + '%');
+        }
+      });
+      heroStage.addEventListener('pointerleave', function () {
+        heroObjects.forEach(function (object) {
+          object.style.removeProperty('--tilt-x');
+          object.style.removeProperty('--tilt-y');
+          object.style.removeProperty('--lift');
+        });
+        if (jersey) {
+          jersey.style.removeProperty('--shine-x');
+          jersey.style.removeProperty('--shine-y');
+        }
+      });
+    }
     function cloneMarqueeChildren(container) {
       if (!container || container.dataset.marqueeReady === 'true') return;
       var children = Array.prototype.slice.call(container.children);
