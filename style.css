@@ -5411,7 +5411,24 @@ html[data-theme="light"] .hero.hero--centered::after {
   align-items: end;
   gap: clamp(24px, 6vw, 90px);
   max-width: 1120px;
-  margin: 10px auto 2px;
+  margin: 22px auto 2px;
+  padding: 18px 24px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  background: radial-gradient(ellipse at 50% 74%, rgba(241, 29, 50, .1), transparent 68%);
+}
+
+.hero--centered .hero-stage::before {
+  position: absolute;
+  z-index: 0;
+  inset: 14% 20% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, .045), transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+
+.hero--centered .hero-stage > .hero-tape {
+  display: none;
 }
 
 /* Realistic yellow crime-scene tapes across the hero background, behind the stage.
