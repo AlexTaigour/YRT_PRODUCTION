@@ -5378,6 +5378,8 @@ html[data-theme="light"] .hero.hero--centered::after {
 }
 
 .hero--centered > .wrap {
+  position: relative;
+  z-index: 1;
   display: block;
   height: auto;
   padding-top: 48px;
@@ -5490,6 +5492,43 @@ html[data-theme="light"] .hero.hero--centered::after {
   .hero--centered .hero-tape--b { animation: tape-wrap-in .8s .75s cubic-bezier(.22,.9,.28,1) both; }
   .hero--centered .hero-tape--c { animation: tape-wrap-in .8s .95s cubic-bezier(.22,.9,.28,1) both; }
   .hero--centered .hero-tape span { animation: tape-flow 16s linear infinite; }
+  .hero--centered .hero-tape--b span { animation-direction: reverse; } /* middle tape flows the other way */
+  .hero--centered .hero-flash--1 { animation: flash-blink 7s 1.2s linear infinite; }
+  .hero--centered .hero-flash--2 { animation: flash-blink 9s 3.5s linear infinite; }
+  .hero--centered .hero-flash--3 { animation: flash-blink 11s .6s linear infinite; }
+  .hero--centered .hero-flash--4 { animation: flash-blink 8s 5s linear infinite; }
+}
+
+/* Camera flashes in the hero background — press-flash bursts, like a production set */
+.hero--centered .hero-flashes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero--centered .hero-flash {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  margin: -140px 0 0 -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(255,255,255,.4) 30%, rgba(255,255,255,.12) 55%, transparent 72%);
+  opacity: 0;
+}
+
+.hero--centered .hero-flash--1 { top: 12%; left: 8%; }
+.hero--centered .hero-flash--2 { top: 18%; left: 88%; }
+.hero--centered .hero-flash--3 { top: 62%; left: 4%; }
+.hero--centered .hero-flash--4 { top: 68%; left: 92%; }
+
+/* A flash is a quick burst, then dark for most of its cycle, so they never strobe */
+@keyframes flash-blink {
+  0% { opacity: 0; }
+  4% { opacity: .8; }
+  10% { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 .hero--centered .hero-trophy {
