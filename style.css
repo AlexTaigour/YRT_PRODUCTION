@@ -5252,7 +5252,6 @@ html[data-theme="light"] .worked-region.active {
 .page-hero-inner {
   position: relative;
   z-index: 1;
-  width: 100%;
   padding: clamp(86px, 12vh, 132px) 0 clamp(54px, 8vh, 86px);
 }
 
